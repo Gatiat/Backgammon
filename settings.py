@@ -1,6 +1,7 @@
 # settings.py
 # Ответсвенный: Клещевич Лев (Разработчик)
 # Описание констант размеров и цветов для объектов игры.
+import pygame
 
 WHITE, BLACK = 1, 2
 OFF = "off"
@@ -30,3 +31,17 @@ COLOR_MOVE = (80, 220, 100)
 COLOR_CLOSED = (180, 65, 55)
 COLOR_TEXT = (240, 240, 240)
 COLOR_TEXT_GRAY = (185, 185, 185)
+
+AI_LEVEL_NAMES = {
+    0: "Вдвоём",
+    1: "Лёгкий",
+    2: "Средний",
+    3: "Сложный",
+}
+AI_KEYS = {
+    pygame.K_0: 0,
+    pygame.K_1: 1,
+    pygame.K_2: 2,
+    pygame.K_3: 3,
+}
+AI_DELAY_MS = 700
