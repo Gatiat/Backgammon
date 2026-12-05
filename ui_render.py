@@ -162,8 +162,10 @@ def draw(surface, font_big, font_med, font_small):
         count = len(state.board[dst - 1])
         center = stack_positions(col, top, count + 1)[-1]
         pygame.draw.circle(surface, COLOR_MOVE, center, CHIP_R + 4, 3)
+    
     for player in (WHITE, BLACK):
         draw_off_tray(surface, font_small, player, player == state.turn and OFF in targets)
+    
     for i, die in enumerate(state.dice):
         draw_die(surface, 40 + i * 56, 25, 48, die)
     draw_checker(surface, (350, 48), state.turn, radius=16)
@@ -173,6 +175,18 @@ def draw(surface, font_big, font_med, font_small):
     surface.blit(font_small.render(tip, True, COLOR_TEXT_GRAY), (660, 40))
     hint = font_small.render("R — новая игра, Esc — выход", True, COLOR_TEXT_GRAY)
     surface.blit(hint, hint.get_rect(topright=(WIDTH - 20, 40)))
+
+    mode_label = font_small.render(
+        f"Режим: {AI_LEVEL_NAMES[state.ai_level]}    |    "
+        "0 — вдвоём    1 — лёгкий    2 — средний    3 — сложный",
+        True,
+        COLOR_TEXT,
+    )
+    surface.blit(
+        mode_label,
+        mode_label.get_rect(center=(WIDTH // 2, HEIGHT - 23)),
+    )
+    
     if state.game_over:
         overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 170))
